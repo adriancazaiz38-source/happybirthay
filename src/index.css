@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-handwritten: 'Caveat', cursive;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #120b18;
+    color: #fdf7f9;
+    overflow-x: hidden;
+  }
+}
+
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+/* Soft luxury cotton stationery paper texture */
+.paper-texture {
+  background-color: #fff9fa;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    radial-gradient(at 15% 15%, rgba(251, 207, 232, 0.22) 0px, transparent 55%),
+    radial-gradient(at 85% 85%, rgba(243, 232, 255, 0.28) 0px, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 35px,
+      rgba(225, 138, 172, 0.075) 35px,
+      rgba(225, 138, 172, 0.075) 36px
+    );
+}
+
+/* Tactile matte cotton fiber grain overlay for realistic blush cardstock */
+.cotton-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cotton'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cotton)' opacity='0.095'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* Matte blush cotton envelope outer body */
+.envelope-cotton-body {
+  background: linear-gradient(155deg, #f3ccd8 0%, #e7b5c6 52%, #d89db2 100%);
+}
+
+/* Matte blush cotton inner cavity walls */
+.envelope-cavity-inner {
+  background: linear-gradient(180deg, #caa0ae 0%, #e1b8c6 38%, #efd0da 100%);
+}
+
+/* Warm champagne-rose silk inner lining with subtle diagonal satin sheen */
+.envelope-silk-lining {
+  background-color: #f6e4d6;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 30% 25%, rgba(255, 251, 245, 0.72) 0%, transparent 58%),
+    linear-gradient(160deg, #faeae0 0%, #f2d4c2 48%, #e4bda9 100%);
+}
+
+/* Matte cotton paper top flap exterior */
+.envelope-flap-cotton {
+  background: linear-gradient(172deg, #fbe4ec 0%, #f4cad8 54%, #e8b3c5 100%);
+}
+
+/* Matte cotton paper bottom front pocket */
+.envelope-pocket-cotton {
+  background: linear-gradient(178deg, #f7d6e1 0%, #efbfd0 50%, #e4abc0 100%);
+}
+
+/* Soft ivory-blush letter card tucked inside the envelope */
+.tucked-letter-paper {
+  background-color: #fffaf8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='ln'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23ln)' opacity='0.045'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fffdfb 0%, #fff6f8 65%, #fceef2 100%);
+}
+
+@keyframes ambientPetalFall {
+  0% {
+    transform: translate3d(0, -48px, 0) rotate(var(--petal-rot, 0deg));
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 24px), 52vh, 0)
+      rotate(calc(var(--petal-rot, 0deg) + 175deg));
+    opacity: 0.54;
+  }
+  90% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 24px) * -0.45), 108vh, 0)
+      rotate(calc(var(--petal-rot, 0deg) + 345deg));
+    opacity: 0;
+  }
+}
+
+@keyframes ambientHeartFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: calc(var(--heart-opacity, 0.25) * 0.65);
+  }
+  50% {
+    transform: translate3d(var(--heart-drift-x, 8px), -22px, 0) scale(1.08);
+    opacity: var(--heart-opacity, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce-static {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
